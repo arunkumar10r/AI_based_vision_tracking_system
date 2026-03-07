@@ -5,6 +5,7 @@ import {
   TouchableOpacity,
   StyleSheet,
   Dimensions,
+  ActivityIndicator,
 } from 'react-native';
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import * as Location from 'expo-location';
@@ -212,6 +213,14 @@ export default function CameraHUD() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Auto-request camera permission on mount
+  useEffect(() => {
+    if (cameraPermission !== null && !cameraPermission.granted && cameraPermission.canAskAgain) {
+      requestCameraPermission();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cameraPermission]);
+
   // AI Hook
   const { analyzeImage } = useImageAnalysis({
     onSuccess: (data: string) => {
@@ -306,7 +315,12 @@ export default function CameraHUD() {
 
   // ── Permission screens ───────────────────────────────────────────────────────
   if (!cameraPermission) {
-    return <View style={styles.permContainer} />;
+    return (
+      <View style={styles.permContainer}>
+        <ActivityIndicator size="large" color={Colors.electricBlue} />
+        <Text style={styles.permBody}>Initializing camera…</Text>
+      </View>
+    );
   }
 
   if (!cameraPermission.granted) {
@@ -346,8 +360,8 @@ export default function CameraHUD() {
 
   return (
     <View style={styles.container}>
-      {/* ── Camera View ── */}
-      <CameraView ref={cameraRef} style={StyleSheet.absoluteFill} facing="back" />
+      {/* ── Camera View ── fills container, overlays stack absolutely on top */}
+      <CameraView ref={cameraRef} style={styles.camera} facing="back" />
 
       {/* ── Top gradient ── */}
       <View style={styles.topGradient} pointerEvents="none" />
@@ -489,7 +503,10 @@ export default function CameraHUD() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: Colors.background,
+    backgroundColor: '#000000',
+  },
+  camera: {
+    flex: 1,
   },
   topGradient: {
     position: 'absolute',
