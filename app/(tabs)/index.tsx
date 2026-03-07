@@ -437,18 +437,18 @@ export default function CameraHUD() {
             <Text style={styles.sideBtnText}>EVIDENCE</Text>
           </TouchableOpacity>
 
-          {/* Main monitoring button */}
+          {/* Main monitoring button — wide pill with camera icon */}
           <TouchableOpacity
             style={[styles.mainBtn, isMonitoring && styles.mainBtnActive]}
             onPress={toggleMonitoring}
           >
             <Ionicons
-              name={isMonitoring ? 'stop' : 'eye-outline'}
-              size={30}
+              name={isMonitoring ? 'stop-circle-outline' : 'camera'}
+              size={22}
               color={Colors.white}
             />
             <Text style={styles.mainBtnText}>
-              {isMonitoring ? 'STOP' : 'MONITOR'}
+              {isMonitoring ? 'STOP' : 'START MONITORING'}
             </Text>
           </TouchableOpacity>
 
@@ -716,7 +716,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 32,
+    paddingHorizontal: 20,
     marginBottom: 12,
   },
   sideBtn: {
@@ -745,17 +745,19 @@ const styles = StyleSheet.create({
     letterSpacing: 1,
   },
   mainBtn: {
-    width: 80,
-    height: 80,
-    borderRadius: 40,
+    flex: 1,
+    marginHorizontal: 14,
+    height: 54,
+    borderRadius: 27,
     backgroundColor: Colors.electricBlue,
+    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 3,
+    gap: 9,
     shadowColor: Colors.electricBlue,
-    shadowOffset: { width: 0, height: 0 },
-    shadowOpacity: 0.5,
-    shadowRadius: 12,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.45,
+    shadowRadius: 14,
     elevation: 8,
   },
   mainBtnActive: {
@@ -764,9 +766,9 @@ const styles = StyleSheet.create({
   },
   mainBtnText: {
     color: Colors.white,
-    fontSize: 9,
+    fontSize: 13,
     fontWeight: '800',
-    letterSpacing: 1,
+    letterSpacing: 0.8,
   },
   // ── Tray toggle ──
   trayToggle: {
