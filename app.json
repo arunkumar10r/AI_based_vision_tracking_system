@@ -31,7 +31,19 @@
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 200,
           "resizeMode": "contain",
-          "backgroundColor": "#ffffff"
+          "backgroundColor": "#121212"
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Vigileye needs camera access to monitor your environment for threats and safety incidents."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Vigileye needs location access to tag detection events with precise coordinates for incident reports."
         }
       ]
     ],
